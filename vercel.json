@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/pajtim", "destination": "/index.html" },
+    { "source": "/pajtim/:path*", "destination": "/:path*" }
+  ]
+}
