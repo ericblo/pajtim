@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pajtim</title>
 <style>
   :root { --ink: #fff3ee; --bg: #12040a; }
@@ -221,6 +221,18 @@
     requestAnimationFrame(frame);
   }
 })();
+</script>
+<script>
+  // Block zooming: pinch on phones (iOS Safari ignores user-scalable=no; double-tap is already off via touch-action),
+  // and ctrl/cmd + wheel, trackpad pinch, or ctrl/cmd +/-/0 on desktop.
+  (() => {
+    const stop = e => e.preventDefault();
+    ["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, stop, { passive: false }));
+    document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    document.addEventListener("dblclick", stop, { passive: false });
+    document.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+    document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && ["+", "=", "-", "_", "0"].includes(e.key)) e.preventDefault(); });
+  })();
 </script>
 </body>
 </html>
